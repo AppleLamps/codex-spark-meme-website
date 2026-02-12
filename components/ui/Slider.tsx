@@ -10,7 +10,7 @@ export function Slider({ value, min, max, step = 1, onChange }: SliderProps) {
   return (
     <input
       type="range"
-      className="w-full accent-accent"
+      className="w-full cursor-pointer accent-primary"
       min={min}
       max={max}
       step={step}

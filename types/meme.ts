@@ -6,6 +6,7 @@ export interface MemeTemplate {
   id: string;
   name: string;
   src: string;
+  category: string;
 }
 
 export interface MemeStyle {
@@ -23,6 +24,8 @@ export interface MemeState {
   topText: string;
   bottomText: string;
   style: MemeStyle;
+  canUndo: boolean;
+  canRedo: boolean;
 }
 
 export interface MemeActions {
@@ -31,4 +34,7 @@ export interface MemeActions {
   setTopText: (value: string) => void;
   setBottomText: (value: string) => void;
   setStyle: (style: Partial<MemeStyle>) => void;
+  undo: () => void;
+  redo: () => void;
+  resetMeme: () => void;
 }

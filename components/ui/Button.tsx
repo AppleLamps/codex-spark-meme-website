@@ -13,7 +13,7 @@ export function Button({ className, size = "md", ...props }: ButtonProps) {
     <motion.button
       whileTap={{ scale: 0.97 }}
       className={cn(
-        "inline-flex items-center justify-center rounded-2xl bg-accent font-semibold text-black transition hover:brightness-110 disabled:opacity-60",
+        "inline-flex items-center justify-center rounded-xl bg-primary font-black uppercase tracking-[0.07em] text-bg transition hover:brightness-105 disabled:opacity-60",
         padding,
         className,
       )}

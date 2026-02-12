@@ -12,20 +12,20 @@ export function TextControls({
   onBottomChange,
 }: TextControlsProps) {
   return (
-    <section className="space-y-3 rounded-2xl border border-white/10 bg-card p-4">
-      <h2 className="text-sm font-semibold uppercase tracking-[0.15em] text-muted">Text</h2>
+    <section className="editor-card space-y-3 rounded-2xl p-4">
+      <h2 className="text-sm font-bold uppercase tracking-[0.15em] text-muted">Caption Text</h2>
       <label className="grid gap-2 text-sm">
-        <span>Top text</span>
+        <span className="text-muted">Top text</span>
         <input
-          className="rounded-xl border border-white/15 bg-panel px-3 py-2"
+          className="rounded-xl border border-line bg-panel px-3 py-2 text-sm"
           value={topText}
           onChange={(event) => onTopChange(event.currentTarget.value)}
         />
       </label>
       <label className="grid gap-2 text-sm">
-        <span>Bottom text</span>
+        <span className="text-muted">Bottom text</span>
         <input
-          className="rounded-xl border border-white/15 bg-panel px-3 py-2"
+          className="rounded-xl border border-line bg-panel px-3 py-2 text-sm"
           value={bottomText}
           onChange={(event) => onBottomChange(event.currentTarget.value)}
         />

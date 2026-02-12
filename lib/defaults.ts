@@ -1,7 +1,7 @@
 import { MemeStyle } from "@/types/meme";
 
-export const DEFAULT_TOP_TEXT = "WHEN THE BUILD PASSES";
-export const DEFAULT_BOTTOM_TEXT = "ON THE FIRST TRY";
+export const DEFAULT_TOP_TEXT = "WHEN THE GROUP CHAT";
+export const DEFAULT_BOTTOM_TEXT = "NEEDS A RESPONSE";
 
 export const DEFAULT_STYLE: MemeStyle = {
   fontFamily: "Impact",

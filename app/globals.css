@@ -2,60 +2,179 @@
 
 :root,
 :root[data-theme="dark"] {
-  --bg: #0a0a0a;
-  --fg: #f6f6f6;
-  --card: #121212;
-  --panel: #181818;
-  --muted: #a4a4a4;
-  --accent: #36d7b7;
-  --ring: #54e4c8;
+  --bg: #0c1022;
+  --fg: #f3f5ff;
+  --card: #161b33;
+  --panel: #1e2542;
+  --line: #8e9bca33;
+  --muted: #b8c2e3;
+  --primary: #ffb703;
+  --accent: #41ead4;
+  --hot: #ff5f45;
+  --ring: #86f7e5;
 }
 
 :root[data-theme="light"] {
-  --bg: #ececec;
-  --fg: #121212;
+  --bg: #f6f4f0;
+  --fg: #1e1d24;
   --card: #ffffff;
-  --panel: #f4f4f4;
-  --muted: #535353;
-  --accent: #008d73;
-  --ring: #00ad8c;
+  --panel: #f0ece4;
+  --line: #1e1d2426;
+  --muted: #555364;
+  --primary: #f59e0b;
+  --accent: #008f7a;
+  --hot: #dc4a2f;
+  --ring: #00a788;
 }
 
 @theme inline {
-  --font-sans: var(--font-ui), "Inter", sans-serif;
+  --font-sans: var(--font-body), "Manrope", sans-serif;
+  --font-display: var(--font-display), "Bebas Neue", sans-serif;
   --color-bg: var(--bg);
   --color-fg: var(--fg);
   --color-card: var(--card);
   --color-panel: var(--panel);
+  --color-line: var(--line);
   --color-muted: var(--muted);
+  --color-primary: var(--primary);
   --color-accent: var(--accent);
+  --color-hot: var(--hot);
   --color-ring: var(--ring);
-  --shadow-soft: 0 10px 35px rgba(0, 0, 0, 0.3);
+  --shadow-soft: 0 18px 45px rgba(3, 8, 24, 0.32);
 }
 
 html,
 body {
   min-height: 100%;
+  scroll-behavior: smooth;
 }
 
 body {
-  font-family: var(--font-ui), "Inter", sans-serif;
+  font-family: var(--font-body), "Manrope", sans-serif;
+  color: var(--fg);
   background:
-    radial-gradient(circle at 85% 10%, color-mix(in oklab, var(--accent), transparent 80%), transparent 35%),
-    radial-gradient(circle at 15% 85%, color-mix(in oklab, var(--accent), transparent 88%), transparent 42%),
+    radial-gradient(circle at 8% 0%, color-mix(in oklab, var(--primary), transparent 74%), transparent 34%),
+    radial-gradient(circle at 88% 10%, color-mix(in oklab, var(--accent), transparent 80%), transparent 40%),
+    radial-gradient(circle at 72% 90%, color-mix(in oklab, var(--hot), transparent 84%), transparent 42%),
     var(--bg);
+  line-height: 1.45;
+}
+
+.bg-glow {
+  background:
+    repeating-linear-gradient(
+      -35deg,
+      transparent 0 22px,
+      color-mix(in oklab, var(--line), transparent 55%) 22px 24px
+    ),
+    radial-gradient(circle at 20% 15%, color-mix(in oklab, var(--primary), transparent 86%), transparent 36%),
+    radial-gradient(circle at 90% 90%, color-mix(in oklab, var(--accent), transparent 89%), transparent 32%);
+  opacity: 0.66;
 }
 
 .grain {
   pointer-events: none;
-  opacity: 0.08;
-  background-image: radial-gradient(rgba(255, 255, 255, 0.3) 0.7px, transparent 0.7px);
+  opacity: 0.09;
+  background-image: radial-gradient(color-mix(in oklab, var(--fg), transparent 84%) 0.55px, transparent 0.55px);
   background-size: 3px 3px;
+}
+
+.display {
+  font-family: var(--font-display), "Bebas Neue", sans-serif;
+  letter-spacing: 0.02em;
+}
+
+.theme-indicator .theme-dark,
+.theme-indicator .theme-light {
+  display: none;
+}
+
+:root[data-theme="dark"] .theme-indicator .theme-dark {
+  display: inline;
+}
+
+:root[data-theme="light"] .theme-indicator .theme-light {
+  display: inline;
+}
+
+.editor-card {
+  border: 1px solid var(--line);
+  border-radius: 1.15rem;
+  background: linear-gradient(
+    150deg,
+    color-mix(in oklab, var(--card), white 3%) 0%,
+    color-mix(in oklab, var(--card), black 6%) 100%
+  );
+  box-shadow: var(--shadow-soft);
+}
+
+.frost-panel {
+  border: 1px solid color-mix(in oklab, var(--line), white 10%);
+  background: color-mix(in oklab, var(--panel), transparent 8%);
+  backdrop-filter: blur(8px);
+}
+
+.spot-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.35rem 0.75rem;
+  border-radius: 999px;
+  border: 1px solid color-mix(in oklab, var(--line), white 8%);
+  background: color-mix(in oklab, var(--panel), transparent 12%);
+  font-size: 0.75rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.outline-grid {
+  background-image:
+    linear-gradient(to right, color-mix(in oklab, var(--line), transparent 65%) 1px, transparent 1px),
+    linear-gradient(to bottom, color-mix(in oklab, var(--line), transparent 65%) 1px, transparent 1px);
+  background-size: 26px 26px;
+  background-position: center;
+}
+
+.pulse-border {
+  position: relative;
+  isolation: isolate;
+}
+
+.pulse-border::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  background: linear-gradient(
+    120deg,
+    color-mix(in oklab, var(--primary), transparent 20%),
+    color-mix(in oklab, var(--accent), transparent 28%),
+    color-mix(in oklab, var(--hot), transparent 25%)
+  );
+  opacity: 0.35;
+  z-index: -1;
+  filter: blur(12px);
+}
+
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.rise-in {
+  animation: rise-in 0.6s ease-out both;
 }
 
 *:focus-visible {
   outline: 2px solid var(--ring);
-  outline-offset: 2px;
+  outline-offset: 3px;
 }
 
 input,
@@ -63,4 +182,8 @@ select,
 button,
 textarea {
   color: inherit;
+}
+
+input[type="range"] {
+  accent-color: var(--primary);
 }
